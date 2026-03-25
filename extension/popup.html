@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YT Downloader</title>
+<style>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    width: 320px;
+    min-height: 120px;
+    padding: 14px 16px 12px;
+    color: #222;
+    background: #fafafa;
+    line-height: 1.4;
+  }
+
+  /* ---- Header ---- */
+  .popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .popup-title {
+    font-size: .9em;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: .01em;
+  }
+
+  /* ---- Active Job ---- */
+  .active-section {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .active-empty {
+    font-size: .85em;
+    color: #888;
+  }
+
+  .active-title {
+    font-size: .85em;
+    font-weight: 600;
+    color: #222;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+  }
+
+  .active-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .active-percent {
+    font-size: .8em;
+    font-weight: 600;
+    color: #444;
+    min-width: 36px;
+  }
+
+  .progress-bar-track {
+    flex: 1;
+    height: 5px;
+    background: #e8e8e8;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 3px;
+    transition: width .3s ease;
+    width: 0;
+  }
+
+  .active-detail {
+    font-size: .78em;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---- Status Badges ---- */
+  .badge {
+    display: inline-block;
+    font-size: .7em;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    vertical-align: middle;
+    line-height: 1.6;
+  }
+
+  .badge-queued      { background: #e5e7eb; color: #555; }
+  .badge-downloading  { background: #dbeafe; color: #2563eb; }
+  .badge-processing   { background: #fef3c7; color: #b45309; }
+  .badge-complete     { background: #d1fae5; color: #047857; }
+  .badge-failed       { background: #fee2e2; color: #b91c1c; }
+
+  /* ---- Recent List ---- */
+  .recent-heading {
+    font-size: .75em;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+  }
+
+  .recent-list {
+    list-style: none;
+  }
+
+  .recent-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .recent-item:last-child {
+    border-bottom: none;
+  }
+
+  .recent-title {
+    flex: 1;
+    font-size: .8em;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .recent-time {
+    font-size: .7em;
+    color: #aaa;
+    white-space: nowrap;
+  }
+
+  .recent-empty {
+    font-size: .82em;
+    color: #aaa;
+    padding: 4px 0;
+  }
+
+  /* ---- Dashboard Button ---- */
+  .dashboard-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 7px 0;
+    font-size: .85em;
+    font-weight: 500;
+    color: #fff;
+    background: #2563eb;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .dashboard-btn:hover {
+    background: #1d4ed8;
+  }
+
+  .dashboard-btn:active {
+    background: #1e40af;
+  }
+</style>
+</head>
+<body>
+  <div class="popup-header">
+    <span class="popup-title">YT Downloader</span>
+  </div>
+
+  <div class="active-section" id="activeSection">
+    <div class="active-empty" id="activeEmpty">No active download</div>
+    <div id="activeJob" style="display:none">
+      <div class="active-title" id="activeTitle"></div>
+      <div class="active-meta">
+        <span class="active-percent" id="activePercent">0%</span>
+        <span class="badge" id="activeBadge"></span>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="activeBar"></div>
+        </div>
+      </div>
+      <div class="active-detail" id="activeDetail"></div>
+    </div>
+  </div>
+
+  <div id="recentSection">
+    <div class="recent-heading">Recent</div>
+    <ul class="recent-list" id="recentList">
+      <li class="recent-empty" id="recentEmpty">No recent downloads</li>
+    </ul>
+  </div>
+
+  <button type="button" class="dashboard-btn" id="openDashboard">Open Dashboard</button>
+
+<script src="storage.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
