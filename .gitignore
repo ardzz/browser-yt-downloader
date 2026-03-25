@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Extension artifacts
+*.crx
+*.pem
+*.zip
+extension/dist/
+extension/build/
+extension/.cache/
+
+# Native host / local binaries
+*.exe
+*.dll
+*.pdb
+*.so
+*.dylib
+native-host/bin/
+native-host/dist/
+native-host/build/
+
+# Local/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local orchestration / debug artifacts
+.omc/
+.sisyphus/
+.omc-host-*.txt
+NUL
+native-host/generated/
+
+# AI artifacts
+.omc
+.sisyphus

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytconverter-browser"
+version = "0.0.0"
+description = "Native messaging scaffold for a Chromium YouTube download extension"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: tests requiring network access, yt-dlp, and ffmpeg",
+  "timeout: test execution timeout in seconds",
+]
+
+[tool.ruff]
+target-version = "py311"
+src = ["host", "tests"]
+
+[tool.ruff.lint]
+select = ["T201"]
