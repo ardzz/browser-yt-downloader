@@ -1,0 +1,9 @@
+{
+  "name": "com.ytconverter.host",
+  "description": "Native messaging host for the ytconverter browser extension",
+  "path": "__YTCONVERTER_INSTALL_ROOT__\\native-host\\host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://__YTCONVERTER_EXTENSION_ID__/"
+  ]
+}

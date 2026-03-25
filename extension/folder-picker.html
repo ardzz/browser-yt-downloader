@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Select Download Folder</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2em; max-width: 480px; }
+  h2 { font-size: 1.1em; margin-bottom: .5em; }
+  p { font-size: .9em; color: #555; margin-bottom: 1em; }
+  .reason { background: #fff3cd; padding: .6em; border-radius: 4px; font-size: .85em; margin-bottom: 1em; }
+  input[type=text] { width: 100%; padding: .5em; box-sizing: border-box; font-size: .95em; }
+  button { margin-top: .8em; padding: .5em 1.2em; cursor: pointer; }
+  .error { color: #c00; font-size: .85em; margin-top: .4em; display: none; }
+</style>
+</head>
+<body>
+  <h2>Select Download Folder</h2>
+  <p id="message">Enter the full path where downloads should be saved.</p>
+  <div id="reasonBox" class="reason" style="display:none"></div>
+  <input type="text" id="folderPath" placeholder="e.g. C:\Users\You\Downloads\YouTube">
+  <div class="error" id="errorMsg">Please enter a valid folder path.</div>
+  <button id="saveBtn">Save Folder</button>
+<script src="folder-picker.js"></script>
+</body>
+</html>
